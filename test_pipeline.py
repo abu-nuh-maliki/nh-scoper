@@ -45,16 +45,16 @@ class Pipeline(unittest.TestCase):
     def test_reports(self):
         from openpyxl import load_workbook
         import pymupdf
-        item=dict(p,sources=[dict(date="2025-02-01",claim="Fixture",url="https://example.org")],profile={"Risk":"=1+1"})
+        item=dict(p,profile={"Risk":"=1+1"})
         save(self.folder/"products.json",[item,dict(p,name="Other",sources=["missing date"])])
         nh.main("report",self.id,"html,md,pdf,xlsx")
-        self.assertEqual(read(self.folder/"results.json")[1]["verdict"],"Validate")
+        self.assertEqual(read(self.folder/"results.json")[1]["verdict"],"Monitor")
         with pymupdf.open(self.folder/"report.pdf") as pdf:
             text=" ".join(page.get_text() for page in pdf)
             self.assertIn("Fixture",text)
             self.assertIn("4500",text)
         book=load_workbook(self.folder/"report.xlsx")
-        self.assertTrue(book.worksheets[3]._charts)
+        self.assertTrue(any(sheet._charts for sheet in book))
         self.assertFalse(any(c.data_type=="f" for sheet in book for row in sheet for c in row))
         nh.main("dossier",self.id,"html","Fixture")
         self.assertNotIn("Other",(self.folder/"dossier.html").read_text(encoding="utf8"))

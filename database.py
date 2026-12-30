@@ -9,5 +9,11 @@ def records(root):
         def get(kind):
             return {k:json.loads(v) for k,v in db.execute("SELECT key,value FROM records WHERE kind=? ORDER BY stamp",(kind,))}
         def put(kind,key,value):
+            if len(kind)==12 and all(c in "0123456789abcdef" for c in kind):
+                original=key
+                i=1
+                while db.execute("SELECT 1 FROM records WHERE kind=? AND key=?",(kind,key)).fetchone():
+                    i+=1
+                    key=f"{original}-{i}"
             db.execute("INSERT OR REPLACE INTO records VALUES(?,?,?,?)",(kind,key,json.dumps(value),time.time()))
         yield db,get,put

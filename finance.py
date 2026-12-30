@@ -2,12 +2,15 @@
 from decimal import Decimal as D, ROUND_CEILING
 VOLUMES = [50,100,250,500,1000,2500]
 def money(x):
-    v = D(str(x))
+    try:
+        v = D(str(x))
+    except ArithmeticError as err:
+        raise ValueError("Money must be numeric") from err
     if not v.is_finite() or v < 0:
         raise ValueError("Expected non-negative finite amount")
     return v
 
-def finance(s, target):
+def finance(s, target, volume=None):
     def total(keys):
         return sum(money(s[k]) for k in keys.split())
     if type(s["order"]) is not int or s["order"]<=0:
@@ -28,6 +31,11 @@ def finance(s, target):
         profit = contribution*n-fixed
         rows.append(dict(units=n,revenue=n*price,profit=profit,
                          payback_months=round(launch/profit,2) if profit>0 else None))
-    return dict(landed=landed,gross_pct=round(100*margin/price,2),contribution=contribution,
+    forecast = None
+    if volume is not None:
+        if type(volume) is not int or volume < 0:
+            raise ValueError("Expected monthly volume must be a non-negative integer")
+        forecast=contribution*volume-fixed
+    return dict(price=price,volume=volume,forecast=forecast,order=s["order"],working=money(s["working"]),landed=landed,gross_pct=round(100*margin/price,2),contribution=contribution,
                 contribution_pct=round(100*contribution/price,2),capital=launch,
                 break_even=needed(0),target_units=needed(money(target)) if target is not None else None,rows=rows)

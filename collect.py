@@ -21,7 +21,7 @@ def validate(url):
 def fetch(url):
     validate(url)
     opener=req.build_opener(req.ProxyHandler({}),Direct())
-    with opener.open(req.Request(url,headers={"User-Agent":"NHScoper/1.1"}),timeout=12) as r:
+    with opener.open(req.Request(url,headers={"User-Agent":"NHScoper/1.2"}),timeout=12) as r:
         if r.headers.get_content_type() not in ("text/html","text/plain","application/rss+xml","application/xml","text/xml","application/json","application/atom+xml"):
             raise ValueError("Unsupported content")
         raw=r.read(2000001)
@@ -40,6 +40,7 @@ def batch(urls,db,put,days):
         try:
             item.update(fetch(url))
             put("cache",key,item)
+            db.commit()  # preserve successful fetches if a later URL stalls
         except (ValueError,OSError,LookupError,RecursionError) as exc:
             item["error"]=str(exc)
         yield item

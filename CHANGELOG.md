@@ -1,3 +1,6 @@
+# 1.2.0
+Tighten evidence and profitability decisions, reject duplicate rankings, separate critic context, define routing and agent handovers, persist audit batches and presets, and revise reports and tests.
+
 # 1.1.0
 Add the thirteen Python modules, collection and screening pipeline, reusable benchmark fixtures, command integration and deterministic four-format reports.
 

@@ -11,7 +11,7 @@ def failures(p,b,rejected):
         reasons.append("Previously rejected")
     tags={key(t) for t in p.get("tags",[])}|names
     for term in b.get("exclusions",[]):
-        if key(term) in tags:
+        if key(term) and any(" "+key(term)+" " in " "+t+" " for t in tags):
             reasons.append("Excluded: "+term)
     if p.get("moq") is not None and p["moq"]>=500:
         reasons.append("MOQ")
