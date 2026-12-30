@@ -3,7 +3,7 @@ from pathlib import Path
 import nh
 
 s=dict(price=70,factory=20,packaging=3,freight=2,duty=1,tax=0,storage=1,delivery=5,commission=3,payment=1,acquisition=3,returns=1,fixed=3000,setup=500,registration=200,working=300,order=100)
-p=dict(name="Fixture",ratings=[8]*9,defence=[5]*5,grades=list("BBBBBBBB"),moq=100,failures=[],reviewed=True,sources=["fixture"],unknowns=[],channels={"direct":dict(low=s,central=s,high=s)})
+p=dict(name="Fixture",ratings=[8]*9,defence=[5]*5,grades=list("BBBBBBBB"),moq=100,failures=[],reviewed=True,sources=[dict(date="2025-02-01",claim="Fixture",url="https://example.org")],unknowns=[],channels={"direct":dict(low=s,central=s,high=s)})
 class Test(unittest.TestCase):
     def test_money(self):
         r=nh.finance(s,5000)

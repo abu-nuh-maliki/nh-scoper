@@ -1,3 +1,6 @@
+# 1.1.0
+Add the thirteen Python modules, collection and screening pipeline, reusable benchmark fixtures, command integration and deterministic four-format reports.
+
 # 1.0.1
 Define specialist responsibilities, evidence requirements and handovers for all eleven agents.
 

@@ -1,0 +1,50 @@
+[
+  [
+    "Strong launch",
+    9,
+    "A",
+    100,
+    4000,
+    "Pursue"
+  ],
+  [
+    "Insufficient evidence",
+    9,
+    "D",
+    100,
+    4000,
+    "Monitor"
+  ],
+  [
+    "Minimum borderline",
+    8,
+    "B",
+    500,
+    4000,
+    "Reject"
+  ],
+  [
+    "Weak economics",
+    5,
+    "A",
+    100,
+    4000,
+    "Reject"
+  ],
+  [
+    "Pilot required",
+    7,
+    "C",
+    100,
+    4000,
+    "Validate"
+  ],
+  [
+    "Capital breach",
+    9,
+    "B",
+    100,
+    3599,
+    "Reject"
+  ]
+]
