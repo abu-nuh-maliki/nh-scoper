@@ -47,7 +47,12 @@ def run(cmd,folder,db,get,put,args):
         batch_path=folder/("batch-"+uuid4().hex[:12]+".json")
         save(batch_path,data)
         save(folder/"collection.json",data)
-        info=dict(batch=batch_path.name,pages=len(data),errors=sum("error" in x for x in data),reused=sum(x["cached"] for x in data))
+        pending=[x["url"] for x in data if x.get("deferred")]
+        if pending:
+            save(batch_path.with_suffix(".pending.json"),pending)
+        info=dict(batch=batch_path.name, pending=len(pending),
+                  retry_after=max((x.get("retry_after",0) for x in data),default=0),
+                  pages=len(data),errors=sum("error" in x for x in data),reused=sum(x["cached"] for x in data))
     elif cmd=="prepare":
         brief=read(folder/"brief.json")
         rejected=get("rejected")

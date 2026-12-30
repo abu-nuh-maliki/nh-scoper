@@ -41,6 +41,9 @@ def main(cmd,*args):
     if not CONFIG.exists():
         raise ValueError("Storage missing. Run /nh-scoper:setup first.")
     root=Path(CONFIG.read_text(encoding="utf8"))
+    if cmd=="rate":
+        import throttle
+        return throttle.status(root/".nh-rate.sqlite")
     with records(root) as (db,get,put):
         active=get("state").get("active")
         if cmd=="start":

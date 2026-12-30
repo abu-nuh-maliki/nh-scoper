@@ -1,3 +1,6 @@
+# 1.2.1
+Pace Claude research tools and Python collection across agents, honour Retry-After, checkpoint deferred URLs and limit duplicate web access.
+
 # 1.2.0
 Tighten evidence and profitability decisions, reject duplicate rankings, separate critic context, define routing and agent handovers, persist audit batches and presets, and revise reports and tests.
 
