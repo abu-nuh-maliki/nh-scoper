@@ -1,0 +1,20 @@
+{
+  "name": "natural-home",
+  "owner": {
+    "name": "Natural Home"
+  },
+  "plugins": [
+    {
+      "name": "nh-scoper",
+      "version": "1.0.0",
+      "description": "Natural Home Intelligence for Dubai and UAE product discovery",
+      "author": {
+        "name": "Natural Home"
+      },
+      "source": "./"
+    }
+  ],
+  "metadata": {
+    "description": "Natural Home Intelligence for UAE product discovery"
+  }
+}
